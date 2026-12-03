@@ -1,40 +1,54 @@
 
 
 def add(a, b):
+    """Return the sum of a and b."""
     return a + b
 
 def subtract(a, b):
+    """Return the difference of a and b."""
     return a - b
 
 def multiply(a, b):
+    """Return the multiplication of a and b."""
     return a * b
 
-def divide(a, b):
+def divide(a: float, b: float) -> float:
+    """Divide a by b and return the result. Raises ValueError if b is zero."""
     if b == 0:
         raise ValueError("Cannot divide by zero.")
     return a / b
 
-def power(a, b):
+def power(a: float, b: float) -> float:
+    """Raise a to the power of b and return the result."""
     return a ** b
 
-def modulus(a, b):
+def modulus(a: float, b: float) -> float:
+    """Return the modulus of a and b. Raises ValueError if b is zero."""
     if b == 0:
         raise ValueError("Cannot perform modulus by zero.")
     return a % b
 
-def maximum(a, b):
+def maximum(a: float, b: float) -> float:
+    """Return the maximum of a and b."""
     return max(a, b)
 
-def minimum(a, b):
+def minimum(a: float, b: float) -> float:
+    """Return the minimum of a and b."""
     return min(a, b)
 
-def average(a, b):
+def average(a: float, b: float) -> float:
+    """Return the average of a and b."""
     return (a + b) / 2
 
-def neg(a):
+def neg(a: float) -> float:
+    """Return the negation of a."""
     return -a
 
-def factorial(a):
+def factorial(a: int) -> int:
+    """
+    Return the factorial of a.
+    Raises ValueError if a is negative.
+    """
     if a < 0:
         raise ValueError("Can't do factorial of a negative number.")
     if a == 0 or a == 1:
