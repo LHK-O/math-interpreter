@@ -1,16 +1,19 @@
 
 
-def add(a, b):
+def add(a: float, b: float) -> float:
     """Return the sum of a and b."""
     return a + b
 
-def subtract(a, b):
+
+def subtract(a: float, b: float) -> float:
     """Return the difference of a and b."""
     return a - b
 
-def multiply(a, b):
+
+def multiply(a: float, b: float) -> float:
     """Return the multiplication of a and b."""
     return a * b
+
 
 def divide(a: float, b: float) -> float:
     """Divide a by b and return the result. Raises ValueError if b is zero."""
@@ -18,9 +21,11 @@ def divide(a: float, b: float) -> float:
         raise ValueError("Cannot divide by zero.")
     return a / b
 
+
 def power(a: float, b: float) -> float:
     """Raise a to the power of b and return the result."""
     return a ** b
+
 
 def modulus(a: float, b: float) -> float:
     """Return the modulus of a and b. Raises ValueError if b is zero."""
@@ -28,35 +33,45 @@ def modulus(a: float, b: float) -> float:
         raise ValueError("Cannot perform modulus by zero.")
     return a % b
 
+
 def maximum(a: float, b: float) -> float:
     """Return the maximum of a and b."""
     return max(a, b)
+
 
 def minimum(a: float, b: float) -> float:
     """Return the minimum of a and b."""
     return min(a, b)
 
+
 def average(a: float, b: float) -> float:
     """Return the average of a and b."""
     return (a + b) / 2
+
 
 def neg(a: float) -> float:
     """Return the negation of a."""
     return -a
 
-def factorial(a: int) -> int:
+
+def factorial(a: float) -> int:
     """
     Return the factorial of a.
     Raises ValueError if a is negative.
+    Raises ValueError if a is not an integer.
     """
     if a < 0:
         raise ValueError("Can't do factorial of a negative number.")
     if a == 0 or a == 1:
         return 1
+    if a % 1 != 0:
+        raise ValueError("Factorial is only defined for integers.")
+    a = int(a)
     result = 1
     for i in range(2, a + 1):
         result *= i
     return result
+
 
 OPERATORS = {
     "+": {"func": add, "priority": 1, "type": "binary-left"},
