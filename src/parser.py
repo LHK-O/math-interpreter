@@ -1,6 +1,41 @@
 from src.operators import OPERATORS
 
 
+def minus_types(tokens: list) -> list:
+    """
+    Check all minuses in tokens and change their type to basic subtraction, unary or minus sign.
+
+    tokens: list of tuples - The list of tokens to check.
+    return: list of tuples - The list of tokens with updated minus types.
+    """
+
+    fixed_tokens = []
+    last_token_type = None
+    last_token_value = None
+
+    for token_type, token_value in tokens:
+        if token_value == "-":
+            if last_token_type is None or last_token_type == "PARENTHESES-LEFT" or last_token_value == "-unary":
+                new_token_value = "-unary"
+
+            elif last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or last_token_value == "!":
+                new_token_value = "-"
+            
+            else:
+                new_token_value = "-sign"
+
+            fixed_tokens.append(("OPERATOR", new_token_value))
+            last_token_type = "OPERATOR"
+            last_token_value = new_token_value
+            
+        else:
+            fixed_tokens.append((token_type, token_value))
+            last_token_type = token_type
+            last_token_value = token_value
+
+    return fixed_tokens
+
+
 def parse(tokens: list) -> list:
     """
     Parses a list of tokens and returns a postfix expression as a list of tuples.

@@ -86,11 +86,13 @@ OPERATORS = {
     "-": {"func": subtract, "priority": 1, "type": "binary-left"},
     "*": {"func": multiply, "priority": 2, "type": "binary-left"},
     "/": {"func": divide, "priority": 2, "type": "binary-left"},
+    "-unary": {"func": neg, "priority": 2.5, "type": "unary-left"},
     "^": {"func": power, "priority": 3, "type": "binary-left"},
     "%": {"func": modulus, "priority": 4, "type": "binary-left"},
     "$": {"func": maximum, "priority": 5, "type": "binary-left"},
     "&": {"func": minimum, "priority": 5, "type": "binary-left"},
     "@": {"func": average, "priority": 5, "type": "binary-left"},
     "~": {"func": neg, "priority": 6, "type": "unary-left"},
-    "!": {"func": factorial, "priority": 6, "type": "unary-right"}
+    "!": {"func": factorial, "priority": 6, "type": "unary-right"},
+    "-sign": {"func": neg, "priority": 7, "type": "unary-left"}
 }
