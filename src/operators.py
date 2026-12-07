@@ -24,7 +24,15 @@ def divide(a: float, b: float) -> float:
 
 def power(a: float, b: float) -> float:
     """Raise a to the power of b and return the result."""
-    return a ** b
+    if a == 0 and b < 0:
+        raise ValueError("Cannot raise zero to a negative power (division by zero).")
+    try:
+        result = a ** b
+    except OverflowError:
+        raise ValueError("The result is too big for float number.")
+    if isinstance(result, complex):
+        raise ValueError("The result returned a complex number.")
+    return result
 
 
 def modulus(a: float, b: float) -> float:
@@ -36,12 +44,12 @@ def modulus(a: float, b: float) -> float:
 
 def maximum(a: float, b: float) -> float:
     """Return the maximum of a and b."""
-    return max(a, b)
+    return a if a > b else b
 
 
 def minimum(a: float, b: float) -> float:
     """Return the minimum of a and b."""
-    return min(a, b)
+    return a if a < b else b
 
 
 def average(a: float, b: float) -> float:
@@ -78,7 +86,7 @@ OPERATORS = {
     "-": {"func": subtract, "priority": 1, "type": "binary-left"},
     "*": {"func": multiply, "priority": 2, "type": "binary-left"},
     "/": {"func": divide, "priority": 2, "type": "binary-left"},
-    "^": {"func": power, "priority": 3, "type": "binary-right"},
+    "^": {"func": power, "priority": 3, "type": "binary-left"},
     "%": {"func": modulus, "priority": 4, "type": "binary-left"},
     "$": {"func": maximum, "priority": 5, "type": "binary-left"},
     "&": {"func": minimum, "priority": 5, "type": "binary-left"},
