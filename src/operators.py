@@ -27,9 +27,12 @@ def power(a: float, b: float) -> float:
     if a == 0 and b < 0:
         raise ValueError("Cannot raise zero to a negative power (division by zero).")
     try:
-        return a ** b
+        result = a ** b
     except OverflowError:
         raise ValueError("The result is too big for float number.")
+    if isinstance(result, complex):
+        raise ValueError("The result returned a complex number.")
+    return result
 
 
 def modulus(a: float, b: float) -> float:
