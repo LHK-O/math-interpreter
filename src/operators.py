@@ -24,7 +24,12 @@ def divide(a: float, b: float) -> float:
 
 def power(a: float, b: float) -> float:
     """Raise a to the power of b and return the result."""
-    return a ** b
+    if a == 0 and b < 0:
+        raise ValueError("Cannot raise zero to a negative power (division by zero).")
+    try:
+        return a ** b
+    except OverflowError:
+        raise ValueError("The result is too big for float number.")
 
 
 def modulus(a: float, b: float) -> float:
