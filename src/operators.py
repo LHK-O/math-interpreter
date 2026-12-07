@@ -41,12 +41,12 @@ def modulus(a: float, b: float) -> float:
 
 def maximum(a: float, b: float) -> float:
     """Return the maximum of a and b."""
-    return max(a, b)
+    return a if a > b else b
 
 
 def minimum(a: float, b: float) -> float:
     """Return the minimum of a and b."""
-    return min(a, b)
+    return a if a < b else b
 
 
 def average(a: float, b: float) -> float:
