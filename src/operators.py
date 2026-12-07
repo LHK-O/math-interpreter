@@ -78,7 +78,7 @@ OPERATORS = {
     "-": {"func": subtract, "priority": 1, "type": "binary-left"},
     "*": {"func": multiply, "priority": 2, "type": "binary-left"},
     "/": {"func": divide, "priority": 2, "type": "binary-left"},
-    "^": {"func": power, "priority": 3, "type": "binary-right"},
+    "^": {"func": power, "priority": 3, "type": "binary-left"},
     "%": {"func": modulus, "priority": 4, "type": "binary-left"},
     "$": {"func": maximum, "priority": 5, "type": "binary-left"},
     "&": {"func": minimum, "priority": 5, "type": "binary-left"},
