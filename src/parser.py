@@ -46,14 +46,16 @@ def parse(tokens: list) -> list:
 
     result = []
     stack_of_operators = []
+    tokens = minus_types(tokens)
 
     for token_type, token_value in tokens:
         if token_type == "NUMBER":
             result.append((token_type, token_value))
         
         elif token_type == "OPERATOR":
-            while (stack_of_operators and stack_of_operators[-1][0] == "OPERATOR" and OPERATORS[stack_of_operators[-1][1]]["priority"] >= OPERATORS[token_value]["priority"]):
-                result.append(stack_of_operators.pop())
+            if OPERATORS[token_value]["type"] != "unary-left":
+                while (stack_of_operators and stack_of_operators[-1][0] == "OPERATOR" and OPERATORS[stack_of_operators[-1][1]]["priority"] >= OPERATORS[token_value]["priority"]):
+                    result.append(stack_of_operators.pop())
             stack_of_operators.append((token_type, token_value))
         
         elif token_type == "PARENTHESES-LEFT":
