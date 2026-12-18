@@ -1,4 +1,5 @@
 from src.operators import OPERATORS
+from src.exceptions import InvalidSyntaxException
 
 
 def evaluate(tokens: list) -> float:
@@ -7,11 +8,12 @@ def evaluate(tokens: list) -> float:
 
     tokens: list of the postfix expression.
     return: the result of the expression in float number.
+    raises InvalidSyntaxException if the expression is invalid.
     """
     stack = []
 
     if not tokens:
-        raise ValueError("Empty expression.")
+        raise InvalidSyntaxException("Empty expression.")
 
     for token_type, token_value in tokens:
         if token_type == "NUMBER":
@@ -26,7 +28,7 @@ def evaluate(tokens: list) -> float:
                     result = operator_function(stack.pop())
                     stack.append(result)
                 else:
-                    raise ValueError("Cannot make a unary operation without a number.")
+                    raise InvalidSyntaxException("Cannot make a unary operation without a number.")
 
             elif operator_type == "binary-left":
                 if len(stack) > 1:
@@ -35,9 +37,9 @@ def evaluate(tokens: list) -> float:
                     result = operator_function(a, b)
                     stack.append(result)
                 else:
-                    raise ValueError("Cannot make a binary operation without two numbers.")
+                    raise InvalidSyntaxException("Cannot make a binary operation without two numbers.")
 
     if len(stack) != 1:
-        raise ValueError("Invalid postfix expression")
+        raise InvalidSyntaxException("Invalid postfix expression")
 
     return float(stack[0])

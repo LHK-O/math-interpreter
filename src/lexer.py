@@ -1,11 +1,12 @@
 from src.operators import OPERATORS
+from src.exceptions import InvalidSyntaxException
 
 
 def tokenize(expression: str) -> list:
     """
     Tokenizes an expression into a list of tuples(tokens).
 
-    checks for invalid characters and raises a ValueError if any are found.
+    checks for invalid characters and raises a InvalidSyntaxException if any are found.
 
     expression: str - The expression to tokenize.
     return: list[tuple[str, str | float]] - A list of tuples with the token type and value.
@@ -28,11 +29,11 @@ def tokenize(expression: str) -> list:
                 if expression[i] == ".":
                     number_of_dots += 1
                     if number_of_dots > 1:
-                        raise ValueError(f"Invalid number format: {full_number}")
+                        raise InvalidSyntaxException(f"Invalid number format: {full_number}")
                 i += 1
 
             if full_number == ".":
-                raise ValueError("Invalid number format: '.' is not a valid number.")
+                raise InvalidSyntaxException("Invalid number format: '.' is not a valid number.")
             
             tokens.append(("NUMBER", float(full_number)))
 
@@ -49,6 +50,6 @@ def tokenize(expression: str) -> list:
             i += 1
 
         else:
-            raise ValueError(f"Invalid character: {expression[i]}")
+            raise InvalidSyntaxException(f"Invalid character: {expression[i]}")
 
     return tokens

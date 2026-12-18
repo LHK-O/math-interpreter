@@ -1,6 +1,7 @@
 from src.lexer import tokenize
 from src.parser import parse
 from src.evaluator import evaluate
+from src.exceptions import InvalidSyntaxException, MathException
 
 
 def main():
@@ -22,8 +23,10 @@ def main():
         try:
             result = evaluate(parse(tokenize(expression)))
             print(result)
-        except ValueError as e:
-            print(f"Error: {e}")
+        except InvalidSyntaxException as e:
+            print(f"Invalid syntax Error: {e}")
+        except MathException as e:
+            print(f"Undefined math error: {e}")
 
 
 if __name__ == "__main__":
