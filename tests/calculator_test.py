@@ -78,3 +78,26 @@ def test_simple_expressions(expression, result):
 ])
 def test_complex_expressions(expression, result):
     assert calculate(expression) == pytest.approx(result)
+
+
+"""
+valid edge case tests.
+"""
+
+@pytest.mark.parametrize("expression, result", [
+    ("10-3-2", 5.0),
+    ("24/6/2", 2.0),
+    ("20/4*2", 10.0),
+    ("---5", -5.0),
+    ("----5", 5.0),
+    ("5----2", 7.0),
+    ("0!", 1.0),
+    ("(3!)!", 720.0),
+    ("~(4!)", -24.0),
+    ("~(-5)", 5.0),
+    ("((((2+3))))", 5.0),
+    ("((2+(3*(4-1)))+5)", 16.0),
+    ("(((10-2)/2)^2)", 16.0),
+])
+def test_edge_cases_valid(expression, result):
+    assert calculate(expression) == pytest.approx(result)
