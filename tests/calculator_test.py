@@ -101,3 +101,21 @@ valid edge case tests.
 ])
 def test_edge_cases_valid(expression, result):
     assert calculate(expression) == pytest.approx(result)
+
+
+"""
+invalid edge case tests.
+"""
+
+@pytest.mark.parametrize("expression", [
+    "5/0",
+    "10/(5-5)",
+    "10%0",
+    "(-3)!",
+    "2.5!",
+    "(-2)^0.5",
+    "5/(1-3+2*1)",
+])
+def test_math_errors(expression):
+    with pytest.raises(MathException):
+        calculate(expression)
