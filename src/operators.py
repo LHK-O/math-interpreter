@@ -1,3 +1,4 @@
+from src.exceptions import MathException
 
 
 def add(a: float, b: float) -> float:
@@ -18,27 +19,27 @@ def multiply(a: float, b: float) -> float:
 def divide(a: float, b: float) -> float:
     """Divide a by b and return the result. Raises ValueError if b is zero."""
     if b == 0:
-        raise ValueError("Cannot divide by zero.")
+        raise MathException("Cannot divide by zero.")
     return a / b
 
 
 def power(a: float, b: float) -> float:
     """Raise a to the power of b and return the result."""
     if a == 0 and b < 0:
-        raise ValueError("Cannot raise zero to a negative power (division by zero).")
+        raise MathException("Cannot raise zero to a negative power (division by zero).")
     try:
         result = a ** b
     except OverflowError:
-        raise ValueError("The result is too big for float number.")
+        raise MathException("The result is too big for float number.")
     if isinstance(result, complex):
-        raise ValueError("The result returned a complex number.")
+        raise MathException("The result returned a complex number.")
     return result
 
 
 def modulus(a: float, b: float) -> float:
     """Return the modulus of a and b. Raises ValueError if b is zero."""
     if b == 0:
-        raise ValueError("Cannot perform modulus by zero.")
+        raise MathException("Cannot perform modulus by zero.")
     return a % b
 
 
@@ -69,11 +70,11 @@ def factorial(a: float) -> int:
     Raises ValueError if a is not an integer.
     """
     if a < 0:
-        raise ValueError("Can't do factorial of a negative number.")
+        raise MathException("Can't do factorial of a negative number.")
     if a == 0 or a == 1:
         return 1
     if a % 1 != 0:
-        raise ValueError("Factorial is only defined for integers.")
+        raise MathException("Factorial is only defined for integers.")
     a = int(a)
     result = 1
     for i in range(2, a + 1):
