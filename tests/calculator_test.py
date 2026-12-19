@@ -44,7 +44,7 @@ def test_invalid_syntax(expression):
     ("2^-3", 0.125),
     ("2*-3", -6.0),
     ("~-3", 3.0),
-    ("2---2", 0.0),
+    ("123#", 6.0),
 ])
 def test_simple_expressions(expression, result):
     assert calculate(expression) == pytest.approx(result)
@@ -55,7 +55,7 @@ def test_simple_expressions(expression, result):
 """
 
 @pytest.mark.parametrize("expression, result", [
-    ("((2+3)*4)-(6/2)+5^2+10", 52.0),
+    ("((2+3)*4)-(6/2)+5^2+123#", 48.0),
     ("10+2*(3+4)-(8%3)^2+12/4", 23.0),
     ("(10+5)*2-(3!+4)/2+2^3", 33.0),
     ("((4!/6)+2^3)*(10-7)+4", 40.0),
@@ -88,7 +88,7 @@ valid edge case tests.
     ("10-3-2", 5.0),
     ("24/ 6/2", 2.0),
     ("20/4*2", 10.0),
-    ("---5", -5.0),
+    ("99##", 9.0),
     ("-- --5", 5.0),
     ("5----2", 7.0),
     ("0!", 1.0),
@@ -109,7 +109,7 @@ invalid edge case tests.
 
 @pytest.mark.parametrize("expression", [
     "5/0",
-    "10/(5-5)",
+    "(-123)#",
     "10%0",
     "(-3)!",
     "2.5!",
