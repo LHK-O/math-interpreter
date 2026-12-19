@@ -17,4 +17,13 @@ Advanced math interpreter in Python.
 - [calculator_test.py](tests/calculator_test.py) - handles all testing functions for the calculator including valid, invalid, basic, complex, and edge case expressions.
 
 
+## User Manual:
+To install and use the calculator follow these steps:
+1. The python version should be 3.14, and pytest version 9.1.1 to run tests.
+2. clone the repository.
+3. to run the calculator open the terminal and type the command "python main.py".
+4. write any math expression and hit enter to see the result or the exception (if the expression is invalid).
+5. type and enter "quit" to get out of the calculator.
+6. to run the tests use the command "python -m pytest -v".
+
 ### By Lior
