@@ -1,6 +1,8 @@
 # math-interpreter
 Advanced math interpreter in Python.
 
+The calculator works by getting the input from the user, then turns it into tokens, converts the infix expression given by the user into a postfix expression (for easier evaluation), then calculates the result of the expression, all while checking for any exceptions during the entire process.
+
 ## Project structure:
 - [main.py](main.py) - handles the main math interpreter using all classes and functions listed here.
 
