@@ -19,7 +19,7 @@ def minus_types(tokens: list) -> list:
             if last_token_type is None or last_token_type == "PARENTHESES-LEFT" or last_token_value == "-unary":
                 new_token_value = "-unary"
 
-            elif last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or last_token_value == "!":
+            elif last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or (last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] == "unary-right"):
                 new_token_value = "-"
             
             else:
@@ -61,7 +61,7 @@ def validate_tokens(tokens: list) -> None:
     for token_type, token_value in tokens:
         if token_type == "PARENTHESES-LEFT":
             parentheses_count += 1
-            if last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or last_token_value == "!":
+            if last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or (last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] == "unary-right"):
                 raise InvalidSyntaxException("Left Parentheses cannot follow right parentheses or a number.")
         
         elif token_type == "PARENTHESES-RIGHT":
@@ -70,7 +70,7 @@ def validate_tokens(tokens: list) -> None:
                 raise InvalidSyntaxException("Mismatched parentheses.")
             elif last_token_type == "PARENTHESES-LEFT":
                 raise InvalidSyntaxException("Empty parentheses are not allowed.")
-            elif last_token_type == "OPERATOR" and last_token_value != "!":
+            elif last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] != "unary-right":
                 raise InvalidSyntaxException("Right parentheses cannot follow an operator.")
 
         elif token_type == "NUMBER":
@@ -78,23 +78,23 @@ def validate_tokens(tokens: list) -> None:
                 raise InvalidSyntaxException("Two numbers in a row are not allowed.")
             elif last_token_type == "PARENTHESES-RIGHT":
                 raise InvalidSyntaxException("A number cannot follow a closing parenthesis without an operator.")
-            elif last_token_value == "!":
+            elif last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] == "unary-right":
                 raise InvalidSyntaxException("A number cannot follow a factorial.")
 
         elif token_type == "OPERATOR":
             operator_type = OPERATORS[token_value]["type"]
             if operator_type == "binary-left":
-                if last_token_type != "NUMBER" and last_token_type != "PARENTHESES-RIGHT" and last_token_value != "!":
+                if last_token_type != "NUMBER" and last_token_type != "PARENTHESES-RIGHT" and not (last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] == "unary-right"):
                     raise InvalidSyntaxException("Binary operator must follow a number or closing parenthesis.")
             
             elif operator_type == "unary-left":
-                if last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or last_token_value == "!":
+                if last_token_type == "NUMBER" or last_token_type == "PARENTHESES-RIGHT" or (last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] == "unary-right"):
                     raise InvalidSyntaxException("Unary operator cannot follow a number or closing parenthesis.")
                 elif token_value == "~" and last_token_value in ("~", "-unary", "-sign"):
                     raise InvalidSyntaxException("Tilda cannot go after or before another tilda or unary minus.")
             
             elif operator_type == "unary-right":
-                if last_token_type != "NUMBER" and last_token_type != "PARENTHESES-RIGHT" and last_token_value != "!":
+                if last_token_type != "NUMBER" and last_token_type != "PARENTHESES-RIGHT" and not (last_token_type == "OPERATOR" and OPERATORS[last_token_value]["type"] == "unary-right"):
                     raise InvalidSyntaxException("Unary right operator must follow a number or a closing parenthesis.")
 
         last_token_type = token_type

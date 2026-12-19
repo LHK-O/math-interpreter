@@ -82,6 +82,22 @@ def factorial(a: float) -> int:
     return result
 
 
+def sum_of_digits(a: float) -> float:
+    """
+    Return the sum of digits of a number.
+    Raises math exception if the nubmer is negative.
+    """
+    if a < 0:
+        raise MathException("Number must be positive to do the sum of digits.")
+
+    result = 0
+    for char in str(a):
+        if char.isdigit():
+            result += int(char)
+
+    return float(result)
+
+
 OPERATORS = {
     "+": {"func": add, "priority": 1, "type": "binary-left"},
     "-": {"func": subtract, "priority": 1, "type": "binary-left"},
@@ -95,5 +111,6 @@ OPERATORS = {
     "@": {"func": average, "priority": 5, "type": "binary-left"},
     "~": {"func": neg, "priority": 6, "type": "unary-left"},
     "!": {"func": factorial, "priority": 6, "type": "unary-right"},
+    "#": {"func": sum_of_digits, "priority": 6, "type": "unary-right"},
     "-sign": {"func": neg, "priority": 7, "type": "unary-left"}
 }
